@@ -1,23 +1,16 @@
-name: Предложить доработку
-description: Пользовательский или технический сценарий с критериями приёмки
+name: Предложить улучшение
+description: Расскажите, что хотелось бы добавить или изменить
 labels: [enhancement]
 body:
+  - type: markdown
+    attributes:
+      value: Заполните те поля, которые подходят для вашего предложения.
   - type: textarea
     id: use_case
     attributes:
-      label: Пользователь и задача
-    validations:
-      required: true
+      label: Какую задачу вы хотите решить?
   - type: textarea
     id: outcome
     attributes:
-      label: Предлагаемый результат
-    validations:
-      required: true
-  - type: textarea
-    id: acceptance
-    attributes:
-      label: Критерии приёмки
-      description: Что нужно проверить и какие ограничения важны
-    validations:
-      required: true
+      label: Что могло бы помочь?
+      description: Если у вас есть идея, опишите, как это могло бы работать.
