@@ -2,24 +2,31 @@
 
 [Русский](../../CONTRIBUTING.md) · **English**
 
-## Bugs and suggestions
+## Issues
 
-[Open a GitHub issue](https://github.com/GillHD/agilframe-nodes/issues/new/choose). Use a form or describe the problem in your own words. A short description is enough to start the conversation.
+If you find a bug or want to suggest an improvement, check the [open issues](https://github.com/GillHD/agilframe-nodes/issues). If there is no related discussion, [open an issue](https://github.com/GillHD/agilframe-nodes/issues/new/choose). You can use a template or write a free-form report. A short description is enough to get started.
 
-If you can reproduce a bug, describe what you did, what you expected, and what happened. Add the version, browser, device, user role, or a screenshot if it helps. For a suggestion, tell us what you’re trying to do and what’s missing.
+- **Bug reports.** If you can reproduce the bug, describe the steps, what you expected, and what happened. Include the version, environment, and a screenshot if they help reproduce it.
+- **Suggestions.** Tell us what you want to do and what is missing today.
 
-Remove keys, tokens, personal data, and private call content from public reports. [Report vulnerabilities privately](SECURITY.md).
+Remove keys, tokens, personal data, and private call content before posting. [Report vulnerabilities privately](SECURITY.md).
 
-## Code changes
+## Pull Requests
 
-Start with a separate branch from the latest `main`. In your pull request (PR), explain why the change is needed, what changed, and how you tested it. Link a related issue if there is one. A draft PR is welcome while work is in progress.
+1. Create a branch from the latest `main`. If you do not have write access, work in your fork.
+2. Check the change locally before submitting it. Commit under your own GitHub identity and use commit subjects that describe what changed.
+3. Open a pull request (PR). Explain why the change is needed and how you checked it. Link any related issue. You can open a draft PR for work in progress.
 
-See the [README](README.md) for this component’s test commands.
+Discuss changes to authorization, data formats, public APIs, or licensing with a maintainer first. Explain how the change affects existing installations and how to roll it back. Before merging, address blocking review feedback and wait for the relevant checks to pass.
 
-Discuss changes to authorization, data formats, public APIs, or licensing with a maintainer first. Explain how existing installations are affected and how to roll back if needed. Before merging, address blocking feedback and wait for the relevant checks to finish.
+### Checks
 
-Commit under your GitHub identity and use a short subject that describes the change. Contribute material you have the right to share. See the [license](../../LICENSE) and [notices](../../NOTICE).
+See the [README](README.md) for build and test commands.
 
-## If you used AI
+### Using AI
 
-If AI wrote a substantial part of the code, say in the PR where it helped and how you checked the result. Review all changes yourself before submitting, including tests and configuration. Check behavior, security, compatibility, and licenses. The PR author is responsible for the change.
+If AI wrote a substantial part of the code, explain in the PR where you used it and how you checked the result. Review all changes yourself before submitting, including tests and configuration. Check correctness, security, compatibility, and licensing. The PR author is responsible for the change.
+
+## License
+
+Contribute only material you have the right to share. See the [license](../../LICENSE) and [notices](../../NOTICE).
