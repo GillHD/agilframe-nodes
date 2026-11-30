@@ -1,6 +1,6 @@
 # Безопасность AgilFrame
 
-**Русский** · [English](SECURITY.en.md)
+**Русский** · [English](docs/en/SECURITY.md)
 
 О потенциальной уязвимости сообщайте через [приватный отчёт GitHub](https://github.com/GillHD/agilframe-core/security/advisories/new). Публичные Issues предназначены для обычных ошибок и предложений.
 

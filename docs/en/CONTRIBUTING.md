@@ -1,8 +1,8 @@
 # Contributing to AgilFrame
 
-[Русский](CONTRIBUTING.md) · **English**
+[Русский](../../CONTRIBUTING.md) · **English**
 
-For setup instructions, see the [project documentation](https://github.com/GillHD/agilframe-core/blob/main/docs/README.md). Use the [issue forms](https://github.com/GillHD/agilframe-nodes/issues/new/choose) for bugs and feature requests. Report potential vulnerabilities privately. [Security policy](SECURITY.en.md)
+For setup instructions, see the [project documentation](https://github.com/GillHD/agilframe-core/blob/main/docs/README.md). Use the [issue forms](https://github.com/GillHD/agilframe-nodes/issues/new/choose) for bugs and feature requests. Report potential vulnerabilities privately. [Security policy](SECURITY.md)
 
 ## Issues
 
@@ -18,7 +18,7 @@ For setup instructions, see the [project documentation](https://github.com/GillH
 3. Add a regression test when existing tests miss the issue. Document changes to user workflows. Keep build artifacts, caches, and personal tool settings in your local environment.
 4. Commit under your GitHub account with a verified email address or your GitHub noreply address. Use the commit subject to describe the change. Explain the reason for a technical decision in the commit body or pull request.
 
-See the [README](README.en.md) for this component's verification commands. List the checks you ran. For browser changes, include the test scenario and evidence of the result. Explain any skipped check that affects acceptance.
+See the [README](README.md) for this component's verification commands. List the checks you ran. For browser changes, include the test scenario and evidence of the result. Explain any skipped check that affects acceptance.
 
 ## AI-assisted changes
 
@@ -29,4 +29,4 @@ If an AI tool wrote or rewrote a substantial part of the change, identify the af
 - Explain why the change is needed, what users will see, and how you verified it. Use `Fixes #123` when the pull request fully resolves the issue. Mark work in progress as a draft.
 - Discuss changes to authorization, data schemas, public APIs, or licensing with the maintainer first. Document compatibility, the upgrade and rollback procedures, and any limitations.
 - Reviewers check the expected behavior, access boundaries, backward compatibility, and tests. Resolve blocking feedback and pass the relevant CI checks before merging. Obtain human review for changes that require it.
-- Submit only material you have the right to contribute. See the [license](LICENSE) and [notices](NOTICE). The maintainer checks the necessary rights before commercially relicensing an external contribution.
+- Submit only material you have the right to contribute. See the [license](../../LICENSE) and [notices](../../NOTICE). The maintainer checks the necessary rights before commercially relicensing an external contribution.

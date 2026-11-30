@@ -1,6 +1,6 @@
 # AgilFrame Nodes
 
-[Русский](README.md) · **English**
+[Русский](../../README.md) · **English**
 
 Components for running AgilFrame media nodes. Each node registers with Core, reports its health, and receives management commands. Call participants connect over WebRTC to the assigned selective forwarding unit (SFU). When a relay is needed, traffic goes through TURN.
 
@@ -10,9 +10,9 @@ Components for running AgilFrame media nodes. Each node registers with Core, rep
 
 | Component | Purpose |
 | --- | --- |
-| [Media node](agil/core/nodes/all-in-one/) | Container image and Docker Compose configuration for LiveKit SFU and coturn |
-| [Speech-to-text](agil/core/nodes/stt/) | Speech-to-text (STT) worker |
-| [Node Agent](agil/infra/node-agent/) | Node registration, status reporting, and handling commands from Core |
+| [Media node](../../agil/core/nodes/all-in-one/) | Container image and Docker Compose configuration for LiveKit SFU and coturn |
+| [Speech-to-text](../../agil/core/nodes/stt/) | Speech-to-text (STT) worker |
+| [Node Agent](../../agil/infra/node-agent/) | Node registration, status reporting, and handling commands from Core |
 
 To publish media from an external device, use [AgilFrame Edge](https://github.com/GillHD/agilframe-edge).
 
@@ -26,7 +26,7 @@ cp .env.example .env
 chmod 600 .env
 ```
 
-Set the Core URL (`AGIL_CORE_URL`), enrollment token (`AGIL_NODE_TOKEN`), required features (`NODE_FEATURES`), and network settings in `.env`. Configure the LiveKit and TURN credentials for the features you enable. [Media node runbook](agil/core/docs/node-image.md)
+Set the Core URL (`AGIL_CORE_URL`), enrollment token (`AGIL_NODE_TOKEN`), required features (`NODE_FEATURES`), and network settings in `.env`. Configure the LiveKit and TURN credentials for the features you enable. [Media node runbook](../../agil/core/docs/node-image.md)
 
 ```bash
 docker compose config --quiet
@@ -44,4 +44,4 @@ Run the agent tests from the repository root with Node.js 20 or later. The tests
 npm test
 ```
 
-[License](LICENSE) · [Notices](NOTICE) · [Contributing](CONTRIBUTING.en.md) · [Security](SECURITY.en.md)
+[License](../../LICENSE) · [Notices](../../NOTICE) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
