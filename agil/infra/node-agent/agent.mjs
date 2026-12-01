@@ -34,6 +34,7 @@ import path from 'node:path';
 import process from 'node:process';
 
 import { createMetricsCollector, normalizeNodeMetrics } from './metrics.mjs';
+import { createOperationsEventQueue } from './operations-events.mjs';
 import { createModuleManager } from './modules.mjs';
 
 const AGENT_VERSION = '0.1.0';
@@ -165,7 +166,10 @@ const metricsCollector = createMetricsCollector({
 
 /* ----------------------------------------------------------------- logging */
 
+const operationsEvents = createOperationsEventQueue();
+
 function log(level, message, extra = {}) {
+  operationsEvents.observe(message);
   if ((LOG_LEVELS[level] ?? 20) < (LOG_LEVELS[config.logLevel] ?? 20)) return;
   const line = { ts: new Date().toISOString(), level, msg: message, ...extra };
   (level === 'error' || level === 'warn' ? console.error : console.log)(JSON.stringify(line));
@@ -385,6 +389,8 @@ async function heartbeat({ executeCommands = true } = {}) {
       body.moduleTemplates = await moduleManager.templateCatalog();
     }
     if (moduleResults.length > 0) body.moduleResults = moduleResults;
+    const operationsLogs = operationsEvents.batch();
+    body.operationsLogs = operationsLogs;
     const result = await request(
       'POST',
       `/v1/nodes/${encodeURIComponent(state.nodeId)}/heartbeat`,
@@ -392,6 +398,7 @@ async function heartbeat({ executeCommands = true } = {}) {
       { 'x-node-token': state.nodeKey },
     );
     if (result.status === 200) {
+      operationsEvents.ack(operationsLogs);
       runtime.heartbeats += 1;
       runtime.lastHeartbeatAt = Date.now();
       runtime.registered = true;

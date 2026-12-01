@@ -200,6 +200,8 @@ test('AGIL_NODE_ONCE registers + heartbeats and exits 0 without a libuv assertio
     // rather than filled with fake zeros. Nothing secret may enter the object.
     const heartbeat = fake.requests.find((request) => request.url.endsWith('/heartbeat'));
     assert.ok(heartbeat.body.metrics, 'heartbeat must carry node metrics');
+    assert.deepEqual(heartbeat.body.operationsLogs.map(({ code }) => code), ['node_started', 'node_registered']);
+    assert.ok(heartbeat.body.operationsLogs.every((event) => Object.keys(event).sort().join(',') === 'code,id,ts'));
     assert.equal(heartbeat.body.moduleAvailability, 'disabled');
     assert.ok(!('modules' in heartbeat.body));
     assert.equal(heartbeat.body.metrics.version, '0.1.0');

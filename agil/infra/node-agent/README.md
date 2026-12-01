@@ -121,6 +121,14 @@ is always sent. No secret (enrollment token, node key) is part of the snapshot.
 The collector is [`metrics.mjs`](metrics.mjs), tested in
 [`test/metrics.test.mjs`](test/metrics.test.mjs).
 
+## Operational events
+
+The agent sends up to 24 queued startup, registration, heartbeat, or module
+event codes per heartbeat in `operationsLogs`. The queue retains events until
+Core accepts the heartbeat. Credentials, log text and arbitrary diagnostic
+fields stay out of this report. Update Core to view these events in the
+Infrastructure screen. Detailed diagnostics remain in the node's local logs.
+
 ## Docker modules (heartbeat `modules` / `moduleCommands`)
 
 The Core owns the module allowlist (`agil/core/apps/server/src/node-modules.ts`);

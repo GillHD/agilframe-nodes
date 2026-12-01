@@ -64,6 +64,8 @@ test('one-shot: enrolls, heartbeats, persists the key and exits 0', async () => 
     assert.equal(heartbeat.body.sfuReady, false, 'one-shot agent does not run LiveKit');
     assert.equal(heartbeat.body.turnReady, undefined, 'a node without bundled TURN omits its readiness');
     assert.ok(heartbeat.body.metrics, 'heartbeat must carry node metrics');
+    assert.deepEqual(heartbeat.body.operationsLogs.map(({ code }) => code), ['node_started', 'node_registered']);
+    assert.ok(heartbeat.body.operationsLogs.every((event) => Object.keys(event).sort().join(',') === 'code,id,ts'));
     assert.equal(heartbeat.body.moduleAvailability, 'disabled');
     assert.ok(!('modules' in heartbeat.body));
     assert.equal(heartbeat.body.metrics.version, '0.1.0');

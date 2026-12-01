@@ -2,8 +2,7 @@
 # AGIL reference node agent — kit-owned glue, not a first-party product image.
 # Build (from this directory):
 #   docker build -t agil-node-agent:0.1.0 .
-# It contains three dependency-free Node scripts (agent + metrics collector +
-# Docker module manager); no npm install, no build step.
+# The agent modules run directly in Node.js without installing dependencies.
 FROM node:23-alpine
 
 LABEL org.opencontainers.image.title="agil-node-agent" \
@@ -18,6 +17,7 @@ RUN mkdir -p /var/lib/agil-node && chown -R node:node /app /var/lib/agil-node
 
 COPY --chown=node:node agent.mjs /app/agent.mjs
 COPY --chown=node:node metrics.mjs /app/metrics.mjs
+COPY --chown=node:node operations-events.mjs /app/operations-events.mjs
 # Docker add-on module discovery/commands (Docker Engine socket). Optional at
 # runtime: without the socket the agent runs as an agent-only node.
 COPY --chown=node:node modules.mjs /app/modules.mjs

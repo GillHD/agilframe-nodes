@@ -252,7 +252,7 @@ export class CoreClient {
    * honestly means "no modules installed". The response's `moduleCommands` are
    * returned to the caller for execution through `modules.mjs`.
    */
-  async heartbeat({ nodeId, nodeKey, status = 'online', sfuReady, turnReady, turnEndpoint, turnEndpointProof, metrics, modules, moduleAvailability, moduleTemplates, moduleResults } = {}) {
+  async heartbeat({ nodeId, nodeKey, status = 'online', sfuReady, turnReady, turnEndpoint, turnEndpointProof, metrics, operationsLogs, modules, moduleAvailability, moduleTemplates, moduleResults } = {}) {
     const body = { status };
     if (typeof sfuReady === 'boolean') body.sfuReady = sfuReady;
     if (typeof turnReady === 'boolean') body.turnReady = turnReady;
@@ -266,6 +266,7 @@ export class CoreClient {
     if (Array.isArray(modules)) body.modules = modules;
     if (Array.isArray(moduleTemplates)) body.moduleTemplates = moduleTemplates;
     if (moduleAvailability !== undefined) body.moduleAvailability = moduleAvailability;
+    if (operationsLogs !== undefined) body.operationsLogs = operationsLogs;
     if (Array.isArray(moduleResults) && moduleResults.length > 0) body.moduleResults = moduleResults;
     try {
       const result = await requestCore(this.config, 'POST', `/v1/nodes/${encodeURIComponent(nodeId)}/heartbeat`, {

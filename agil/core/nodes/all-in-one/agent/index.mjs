@@ -29,6 +29,7 @@ import { ConfigError, configSummary, loadConfig, redactUrl } from './config.mjs'
 import { CoreClient, FatalCoreError, NodeStateStore } from './core.mjs';
 import { startHealthServer } from './health.mjs';
 import { createLogger } from './log.mjs';
+import { createOperationsEventQueue } from './operations-events.mjs';
 import { MediaError, probeExternalSfu, Supervisor } from './media.mjs';
 import { createMetricsCollector } from './metrics.mjs';
 import { createModuleManager } from './modules.mjs';
@@ -53,7 +54,8 @@ export async function main(options = {}) {
   const env = options.env ?? process.env;
   const installSignalHandlers = options.installSignalHandlers !== false;
   const config = loadConfig(env);
-  const log = createLogger(config.logLevel);
+  const operationsEvents = createOperationsEventQueue();
+  const log = createLogger(config.logLevel, { observe: operationsEvents.observe });
 
   log.info('agil node starting', configSummary(config));
   if (config.core.url.startsWith('http://')) {
@@ -188,7 +190,9 @@ export async function main(options = {}) {
     // the inventory but does not execute module commands.
     const pendingResults = moduleManager.pendingResults();
     const modules = await moduleManager.inventory();
+    const operationsLogs = operationsEvents.batch();
     const result = await core.heartbeat({
+      operationsLogs,
       nodeId,
       nodeKey,
       status: 'online',
@@ -201,6 +205,7 @@ export async function main(options = {}) {
       moduleResults: pendingResults,
     });
     if (result.ok) {
+      operationsEvents.ack(operationsLogs);
       await moduleManager.ackResults(pendingResults.map((entry) => entry.commandId));
       if (result.moduleCommands.length > 0) {
         log.warn('NODE_ONCE: module commands are not executed in one-shot mode', {
@@ -340,7 +345,9 @@ export async function main(options = {}) {
       ...(config.turn.tls ? { tlsPort: config.turn.tlsPort } : {}),
       ...(config.turn.tlsHostname ? { tlsHostname: config.turn.tlsHostname } : {}),
     } : undefined;
+    const operationsLogs = operationsEvents.batch();
     const result = await core.heartbeat({
+      operationsLogs,
       nodeId: runtime.nodeId,
       nodeKey,
       status,
@@ -361,6 +368,7 @@ export async function main(options = {}) {
       moduleResults: pendingResults,
     });
     if (result.ok) {
+      operationsEvents.ack(operationsLogs);
       await moduleManager.ackResults(pendingResults.map((entry) => entry.commandId));
       if (executeCommands) {
         // Execute off the heartbeat path: an image pull must not delay the beat.
@@ -467,6 +475,7 @@ export async function main(options = {}) {
         nodeId: runtime.nodeId,
         nodeKey,
         status: 'offline',
+        operationsLogs: operationsEvents.batch(),
         metrics: await metricsCollector.collect(),
         // Use the last collected snapshot instead of a fresh Docker round-trip:
         // a slow/hung daemon must not delay the container stop.

@@ -6,7 +6,8 @@
 
 const LEVELS = Object.freeze({ debug: 10, info: 20, warn: 30, error: 40 });
 
-function write(level, message, extra, { stdout, stderr, threshold, bindings }) {
+function write(level, message, extra, { stdout, stderr, threshold, bindings, observe }) {
+  observe?.(message);
   if ((LEVELS[level] ?? 20) < threshold) return;
   const record = { ts: new Date().toISOString(), level, msg: message, ...bindings, ...extra };
   let line;
@@ -20,7 +21,7 @@ function write(level, message, extra, { stdout, stderr, threshold, bindings }) {
 
 /**
  * @param {'debug'|'info'|'warn'|'error'} levelName
- * @param {{stdout?:NodeJS.WritableStream, stderr?:NodeJS.WritableStream, bindings?:object}} [options]
+ * @param {{stdout?:NodeJS.WritableStream, stderr?:NodeJS.WritableStream, bindings?:object, observe?:(message:string) => void}} [options]
  */
 export function createLogger(levelName = 'info', options = {}) {
   const stdout = options.stdout ?? process.stdout;
@@ -29,13 +30,14 @@ export function createLogger(levelName = 'info', options = {}) {
   const bindings = options.bindings ?? {};
   const log = {
     level: levelName,
-    debug: (message, extra = {}) => write('debug', message, extra, { stdout, stderr, threshold, bindings }),
-    info: (message, extra = {}) => write('info', message, extra, { stdout, stderr, threshold, bindings }),
-    warn: (message, extra = {}) => write('warn', message, extra, { stdout, stderr, threshold, bindings }),
-    error: (message, extra = {}) => write('error', message, extra, { stdout, stderr, threshold, bindings }),
+    debug: (message, extra = {}) => write('debug', message, extra, { stdout, stderr, threshold, bindings, observe: options.observe }),
+    info: (message, extra = {}) => write('info', message, extra, { stdout, stderr, threshold, bindings, observe: options.observe }),
+    warn: (message, extra = {}) => write('warn', message, extra, { stdout, stderr, threshold, bindings, observe: options.observe }),
+    error: (message, extra = {}) => write('error', message, extra, { stdout, stderr, threshold, bindings, observe: options.observe }),
     child: (extraBindings) => createLogger(levelName, {
       stdout,
       stderr,
+      observe: options.observe,
       bindings: { ...bindings, ...extraBindings },
     }),
   };
